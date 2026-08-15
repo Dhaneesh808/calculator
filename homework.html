@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>70-Line Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f3f4f6; }
+        .calc { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 240px; }
+        #display { width: 100%; height: 45px; text-align: right; margin-bottom: 10px; font-size: 20px; padding: 5px; box-sizing: border-box; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        button { padding: 15px; font-size: 16px; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; background: #e5e7eb; }
+        button:hover { background: #d1d5db; }
+        .op { background: #f97316; color: white; }
+    </style>
+</head>
+<body>
+<div class="calc">
+    <input type="text" id="display" readonly value="0">
+    <div class="grid">
+        <button onclick="clearDisplay()" style="grid-column: span 3; background: #ef4444; color: white;">C</button>
+        <button class="op" onclick="appendOp('/')">÷</button>
+        <button onclick="appendNum('7')">7</button>
+        <button onclick="appendNum('8')">8</button>
+        <button onclick="appendNum('9')">9</button>
+        <button class="op" onclick="appendOp('*')">×</button>
+        <button onclick="appendNum('4')">4</button>
+        <button onclick="appendNum('5')">5</button>
+        <button onclick="appendNum('6')">6</button>
+        <button class="op" onclick="appendOp('-')">−</button>
+        <button onclick="appendNum('1')">1</button>
+        <button onclick="appendNum('2')">2</button>
+        <button onclick="appendNum('3')">3</button>
+        <button class="op" onclick="appendOp('+')">+</button>
+        <button onclick="appendNum('0')" style="grid-column: span 2;">0</button>
+        <button onclick="appendNum('.')">.</button>
+        <button class="op" onclick="calculate()">=</button>
+    </div>
+</div>
+<script>
+    const display = document.getElementById('display');
+    let reset = false;
+    // Core input tracking methods
+    function appendNum(n) {
+        if (display.value === '0' || reset) {
+            display.value = n;
+            reset = false;
+        } else {
+            display.value += n;
+        }
+    }
+    function appendOp(op) {
+        reset = false;
+        display.value += ' ' + op + ' ';
+    }
+    function clearDisplay() {
+        display.value = '0';
+    }
+    function calculate() {
+        try {
+            let res = Function('"use strict";return (' + display.value + ')')();
+            display.value = (res === Infinity || isNaN(res)) ? 'Error' : res;
+        } catch (e) {
+            display.value = 'Error';
+        }
+        reset = true;
+    }
+</script>
+</body>
+</html>
